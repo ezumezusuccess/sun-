@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Screen Bold Scenic Sunrise</title>
+    <style>
+        :root {
+            --animation-duration: 5s; 
+            --ground-height: 25vh; /* Use 25% of the viewport height for the ground */
+            --sun-size: 10vw; /* Use 10% of the viewport width for the sun size */
+        }
+
+        body {
+            /* Ensures body covers the entire viewport */
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            overflow: hidden; /* Prevents scrollbars */
+            background-color: #111;
+        }
+
+        .scene {
+            /* KEY CHANGE: Make the scene fill the entire viewport */
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            box-shadow: none; /* Remove box shadow for full screen */
+            border-radius: 0;
+        }
+
+        .sky {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: #1A0033; 
+            transition: background-color var(--animation-duration) ease-in; 
+            z-index: 1;
+        }
+
+        .sun {
+            /* Use viewport units to scale with the screen */
+            width: var(--sun-size);
+            height: var(--sun-size);
+            background-color: #FFC300; 
+            border-radius: 50%;
+            position: absolute;
+            /* Calculate start position relative to sun size and ground height */
+            bottom: calc(var(--ground-height) - (var(--sun-size) * 1.5)); 
+            left: 50%;
+            transform: translateX(-50%);
+            transition: bottom var(--animation-duration) linear; 
+            box-shadow: 0 0 calc(var(--sun-size) / 3) calc(var(--sun-size) / 6) rgba(255, 195, 0, 0.7);
+            z-index: 2; 
+        }
+        
+        .houses {
+            width: 100%;
+            /* Houses scale dynamically based on screen size */
+            height: 10vh; 
+            background-color: #002244; 
+            position: absolute;
+            bottom: calc(var(--ground-height) + 5vh); /* Adjusted to sit higher */
+            z-index: 3; 
+            clip-path: polygon(
+                0% 100%, 0% 50%, 5% 50%, 10% 25%, 15% 50%, 25% 50%, 30% 0%, 35% 0%, 35% 50%,
+                45% 50%, 50% 20%, 55% 50%, 65% 50%, 70% 30%, 75% 50%, 100% 50%, 100% 100%
+            );
+        }
+
+        .mountains {
+            width: 100%;
+            height: 30vh; /* Scaled with viewport height */
+            background-color: #4B5320; 
+            position: absolute;
+            bottom: calc(var(--ground-height) - 5vh); 
+            z-index: 4; 
+            clip-path: polygon(0 100%, 15% 40%, 30% 70%, 50% 30%, 75% 85%, 100% 50%, 100% 100%);
+        }
+
+        .trees {
+            width: 100%;
+            height: 6vh; 
+            background-color: #004D40; 
+            position: absolute;
+            bottom: var(--ground-height); 
+            z-index: 5; 
+        }
+
+        .reflection {
+            width: 10vw;
+            height: 2vh;
+            background: linear-gradient(to right, transparent, #FF8C00, transparent); 
+            position: absolute;
+            bottom: var(--ground-height); 
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            z-index: 6; 
+            animation: shimmer var(--animation-duration) linear forwards;
+            animation-delay: 0.5s;
+        }
+
+        @keyframes shimmer {
+            0%   { opacity: 0.3; width: 10vw; }
+            50%  { opacity: 0.7; width: 12vw; } 
+            100% { opacity: 0.5; width: 10vw; }
+        }
+
+        .ground {
+            width: 100%;
+            height: var(--ground-height);
+            background-color: #1E6435; 
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            z-index: 7; 
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div id="sky" class="sky"></div>
+        <div id="sun" class="sun"></div>
+        <div class="houses"></div>
+        <div class="mountains"></div>
+        <div class="trees"></div>
+        <div class="reflection"></div>
+        <div class="ground"></div>
+    </div>
+
+    <script>
+        const sun = document.getElementById('sun');
+        const sky = document.getElementById('sky');
+
+        function startSunrise() {
+            // New calculation: Sun rises to 40% of the viewport height
+            sun.style.bottom = '40vh'; 
+            
+            sky.style.backgroundColor = '#4A90E2'; 
+        }
+
+        setTimeout(startSunrise, 100);
+    </script>
+</body>
+</html>
